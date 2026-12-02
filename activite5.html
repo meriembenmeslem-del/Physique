@@ -1,0 +1,151 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UAA7 – Activité 5</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#233649;font:16px/1.6 Arial,sans-serif}main{max-width:1000px;margin:auto;padding:24px}header{background:#19354a;color:white;padding:25px;border-radius:12px}h1{font-size:27px;margin:5px 0}h2{font-size:21px;margin:0 0 12px}section{background:white;border:1px solid #dce3e9;border-radius:12px;padding:24px;margin:18px 0}button,select,input{font:inherit}button{background:#245779;color:white;border:0;border-radius:6px;padding:9px 16px;cursor:pointer;margin:4px}button.secondary{background:#e8eff4;color:#233649}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #d39032;outline-offset:3px}input[type=range]{width:100%}svg{width:100%;height:auto;max-height:300px}details{margin:12px 0;background:#edf3f7;padding:12px 16px;border-radius:6px}summary{cursor:pointer;font-weight:bold}small{color:#53677a}label{display:block;margin:10px 0}select{max-width:100%;padding:7px;border:1px solid #abbac8;border-radius:5px;background:white} .ok{color:#146b43}.bad{color:#a03928}.feedback{font-weight:bold} .flex{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.time{font-size:24px;font-variant-numeric:tabular-nums}table{border-collapse:collapse;width:100%}td,th{border:1px solid #d6e0e7;padding:9px;text-align:left}th{background:#edf3f7}input[type=number]{width:95px;padding:6px} .note{border-left:3px solid #517e9d;padding-left:13px} @media(max-width:600px){main{padding:10px}section{padding:15px}}
+input[type=text]{width:115px;padding:8px;border:1px solid #abbac8;border-radius:5px}.readouts{display:flex;gap:25px;flex-wrap:wrap;background:#f4f6f8;padding:12px;border-radius:6px}.readouts b{font-size:21px}button:disabled{opacity:.5;cursor:default} .feedback:empty{display:none} .question{margin:16px 0} section{padding:18px 22px;margin:12px 0}p{margin:8px 0}.controls{display:flex;gap:12px;flex-wrap:wrap}.controls label{flex:1;min-width:145px} .sim{display:grid;grid-template-columns: minmax(180px, 1fr) 2fr;align-items:center;gap:12px}.sim svg{max-height:250px} .formula{font-size:23px;text-align:center;background:#f4f6f8;padding:8px;border-radius:6px}.correction{background:#edf3f7;padding:12px 16px;border-radius:6px;margin-top:12px}.feedback{display:block;font-size:14px}button:disabled{opacity:.5;cursor:default}[hidden]{display:none!important}input[type=text]{width:100px;padding:7px} @media(max-width:650px){.sim{grid-template-columns:1fr}} .formula{font-size:30px;font-family:Georgia,serif;padding:14px} .a{color:#a34818}.b{color:#235eab}.c{color:#763c91}.controls{display:grid;grid-template-columns:1fr 1fr;gap:14px}.controls label{margin:0}.controls output{font-weight:bold;float:right}.reference{color:#627284;font-size:14px}.sim{grid-template-columns: 1fr 2.4fr}.sim svg{max-height:270px}.question{margin:12px 0}.feedback{margin-top:4px} @media(max-width:650px){.controls,.sim{grid-template-columns:1fr}}</style></head><body><main><header><small style="color:#c6d9e7">PHYSIQUE · 6e secondaire · UAA7</small><h1>Les oscillateurs harmoniques</h1>Activité 5 – Étude de l’équation horaire de l’élongation</header><section><p>On cherche à décrire l’élongation du pendule par une fonction sinus. Étudiez successivement le rôle des trois coefficients colorés.</p><div class="formula">y(t) = <span class="a">a</span> × sin(<span class="b">b</span> × t + <span class="c">c</span>)</div><p class="reference">Les frottements sont négligés.</p></section><div id="steps"></div><section><h2>5. Compléter le cours</h2><p>Complétez l’équation, le tableau et les relations mathématiques dans votre cours.</p></section></main><script>
+const $=id=>document.getElementById(id),pi=Math.PI;
+const data=[
+  {
+    "title": "1. Le coefficient a",
+    "intro": "Faites varier la valeur du coefficient a et comparez la courbe obtenue à la courbe de référence.",
+    "param": "a",
+    "qs": [
+      [
+        "a) Comment la courbe se transforme-t-elle lorsque a augmente ?",
+        [
+          "Elle s’étire horizontalement",
+          "Elle s’étire verticalement",
+          "Elle se décale horizontalement"
+        ],
+        1
+      ],
+      [
+        "b) Quelle grandeur physique varie ?",
+        [
+          "La période",
+          "L’amplitude",
+          "La fréquence"
+        ],
+        1
+      ],
+      [
+        "c) Quelle grandeur reste inchangée ?",
+        [
+          "La période",
+          "L’amplitude"
+        ],
+        0
+      ]
+    ],
+    "ex": "<p><b>a)</b> La courbe s’étire verticalement : toutes les élongations sont multipliées par le même facteur. Le sinus varie entre −1 et +1 ; a × sin(t) varie donc entre −a et +a pour a positif.</p><p><b>b)</b> Le coefficient a correspond à l’<b>amplitude A</b>, exprimée en mètres dans le SI.</p><p><b>c)</b> La période ne change pas : la durée d’une oscillation reste identique.</p>"
+  },
+  {
+    "title": "2. Le coefficient b",
+    "intro": "Faites varier la valeur du coefficient b et observez la courbe. Comparez ensuite les courbes obtenues pour b = 2 et b = 4.",
+    "param": "b",
+    "qs": [
+      [
+        "a) Comment la courbe se transforme-t-elle lorsque b augmente ?",
+        [
+          "Elle s’étire verticalement",
+          "Elle se décale horizontalement",
+          "Elle se comprime horizontalement"
+        ],
+        2
+      ],
+      [
+        "b) Lorsque b double, que devient la période ?",
+        [
+          "Elle double",
+          "Elle est divisée par deux",
+          "Elle reste constante"
+        ],
+        1
+      ],
+      [
+        "c) Lorsque b double, que devient la fréquence ?",
+        [
+          "Elle reste constante",
+          "Elle est divisée par deux",
+          "Elle double"
+        ],
+        2
+      ]
+    ],
+    "ex": "<p><b>a)</b> Lorsque b augmente, la courbe se comprime horizontalement : le pendule oscille plus rapidement. L’amplitude reste inchangée.</p><p><b>b)</b> Lorsque b double, la période est divisée par deux.</p><p><b>c)</b> Puisque f = 1/T, lorsque la période est divisée par deux, la fréquence double.</p><p>Le coefficient b est donc directement lié à la fréquence des oscillations. En physique, ce coefficient est appelé <b>pulsation</b>. Elle se note ω et s’exprime en rad/s.</p><p>La pulsation est proportionnelle à la fréquence, selon la relation :</p><div class=\"formula\">ω = 2πf</div><p>Sachant que f = 1/T, on en déduit :</p><div class=\"formula\">ω = 2π/T</div>"
+  },
+  {
+    "title": "3. Le coefficient c",
+    "intro": "Faites varier la valeur du coefficient c. Comparez la courbe obtenue à la courbe de référence et observez le pendule à t = 0 s.",
+    "param": "c",
+    "qs": [
+      [
+        "a) Quel est l’effet de c ?",
+        [
+          "Un décalage horizontal",
+          "Un étirement horizontal",
+          "Un étirement vertical"
+        ],
+        0
+      ],
+      [
+        "b) Quelles grandeurs restent inchangées ?",
+        [
+          "Seulement la période",
+          "L’amplitude et la période",
+          "Seulement l’amplitude"
+        ],
+        1
+      ],
+      [
+        "c) Pour c = 1, quelle est l’élongation initiale (en cm, à 0,1 cm près) ?",
+        2.5244
+      ]
+    ],
+    "ex": "<p><b>a)</b> La courbe se décale horizontalement, sans être étirée. Un c positif la décale vers la gauche, un c négatif vers la droite.</p><p><b>b)</b> L’amplitude et la période restent constantes.</p><p><b>c)</b> Pour c = 1 rad, y(0) = 3 × sin(1) ≈ 2,5 cm. À t = 0, l’argument du sinus vaut c : c’est la <b>phase initiale φ₀</b>, exprimée en radians. Elle permet de préciser l’état initial du mouvement (position et sens du mouvement, sauf aux extrémités où le pendule repart vers l’équilibre).</p>"
+  },
+  {
+    "title": "4. Équation horaire",
+    "intro": "Associez les coefficients aux grandeurs physiques correspondantes.",
+    "qs": [
+      [
+        "a) a",
+        [
+          "Amplitude",
+          "Pulsation",
+          "Phase initiale"
+        ],
+        0
+      ],
+      [
+        "b) b",
+        [
+          "Amplitude",
+          "Pulsation",
+          "Phase initiale"
+        ],
+        1
+      ],
+      [
+        "c) c",
+        [
+          "Amplitude",
+          "Pulsation",
+          "Phase initiale"
+        ],
+        2
+      ]
+    ],
+    "ex": "<p><b>a)</b> a = A ; <b>b)</b> b = ω ; <b>c)</b> c = φ₀.</p><div class=\"formula\">y(t) = <span class=\"a\">A</span> sin(<span class=\"b\">ω</span> × t + <span class=\"c\">φ₀</span>)</div><p>Dans le SI, y et A sont exprimés en mètres, t en secondes, ω en rad/s et φ₀ en radians.</p>"
+  }
+];
+const colors={a:"#a34818",b:"#235eab",c:"#763c91"};
+function lab(i,p){return `<div class="formula" id="formula${i}"></div><div class="sim"><svg viewBox="0 0 220 205" aria-label="Pendule"><rect x="75" y="8" width="70" height="5" fill="#718292"/><line x1="110" y1="13" x2="110" y2="172" stroke="#aab7bf" stroke-dasharray="4 4"/><line id="rod${i}" x1="110" y1="13" stroke="#233649" stroke-width="2"/><circle id="bob${i}" r="8" fill="#247ba0"/><line id="proj${i}" stroke="#247ba0" stroke-dasharray="3 3"/><g id="ruler${i}"></g></svg><svg viewBox="0 0 540 240" aria-label="Graphique de l’élongation"><g id="grid${i}"></g><path id="ref${i}" stroke="#9aa7b0" stroke-width="1.6" stroke-dasharray="5 4" fill="none"/><path id="curve${i}" stroke="${colors[p]}" stroke-width="2.3" fill="none"/><circle id="dot${i}" r="4" fill="${colors[p]}"/></svg></div><p class="reference">– – Courbe de référence (a = 3 ; b = 2 ; c = 0) &nbsp; <span style="color:${colors[p]}">━━ Courbe obtenue</span></p><label for="param${i}">${p==='a'?'Coefficient a (cm)':p==='b'?'Coefficient b (rad/s)':'Coefficient c (rad)'} <output id="out${i}"></output></label><input id="param${i}" type="range" min="${p==='a'?1:p==='b'?1:-3.2}" max="${p==='a'?5:p==='b'?6:3.2}" step="${p==='c'?.1:.05}" value="${p==='a'?3:p==='b'?2:0}"><div class="flex"><button id="play${i}">Lancer</button><button class="secondary" id="reset${i}">Revenir à t = 0 s</button><span>Temps : <b id="time${i}">0,00 s</b></span></div>`;}
+$('steps').innerHTML=data.map((d,i)=>`<section><h2>${d.title}</h2><p>${d.intro}</p>${d.param?lab(i,d.param):''}${d.qs.map((q,j)=>`<label class="question">${q[0]}<br>${Array.isArray(q[1])?`<select id="q${i}_${j}"><option value="">Choisissez une réponse</option>${q[1].map((o,k)=>`<option value="${k}">${o}</option>`).join('')}</select>`:`<input id="q${i}_${j}" type="text" inputmode="decimal">`}<span class="feedback" id="f${i}_${j}"></span></label>`).join('')}<button id="check${i}">Vérifier mes réponses</button><button id="reveal${i}" class="secondary" hidden>Voir les réponses et l’explication</button><div class="correction" id="corr${i}" hidden><b>Réponses attendues</b>${d.ex}</div></section>`).join('');
+const fmt=(n,d=2)=>Number(n.toFixed(d)).toString().replace('.',',');
+const states=[];
+for(let i=0;i<3;i++){let p=data[i].param,s={a:3,b:2,c:0,t:0,run:false};states.push(s);let g='';for(let j=0;j<=16;j++){let x=44+j*29.25;g+=`<line x1="${x}" x2="${x}" y1="20" y2="210" stroke="#dce3e9"/><text x="${x}" y="228" text-anchor="middle" font-size="11">${fmt(j/2)}</text>`}for(let j=-5;j<=5;j++){let y=115-j*17;g+=`<line x1="44" x2="512" y1="${y}" y2="${y}" stroke="#dce3e9"/><text x="35" y="${y+4}" font-size="11" text-anchor="end">${j}</text>`}$('grid'+i).innerHTML=g+'<path d="M44 20 V210 M44 115 H520" fill="none" stroke="#233649"/><text x="8" y="13" font-size="12">y (cm)</text><text x="515" y="239" font-size="12">t (s)</text>';g='';for(let j=-5;j<=5;j++){let x=110+j*5; /* ruler displayed with wider projection below */ }$('ruler'+i).innerHTML='<line x1="44" x2="176" y1="188" y2="188" stroke="#233649"/>'+[-5,-4,-3,-2,-1,0,1,2,3,4,5].map(j=>`<line x1="${110+j*12}" x2="${110+j*12}" y1="184" y2="192" stroke="#233649"/><text x="${110+j*12}" y="202" font-size="9" text-anchor="middle">${j}</text>`).join('');
+function path(a,b,c){return Array.from({length:601},(_,j)=>(j?'L':'M')+(44+468*j/600)+' '+(115-17*a*Math.sin(b*8*j/600+c))).join(' ')}$('ref'+i).setAttribute('d',path(3,2,0));
+function draw(){let b=s.b,y=s.a*Math.sin(b*s.t+s.c),x=110+12*y,z=13+Math.sqrt(150**2-(x-110)**2);for(let [id,attrs] of [['rod',{x2:x,y2:z}],['bob',{cx:x,cy:z}],['proj',{x1:x,x2:x,y1:z+8,y2:188}],['dot',{cx:44+58.5*s.t,cy:115-17*y}]])for(let [k,v] of Object.entries(attrs))$(id+i).setAttribute(k,v);$('curve'+i).setAttribute('d',path(s.a,s.b,s.c));$('formula'+i).innerHTML=`y(t) = <span class="a">${fmt(s.a)}</span> × sin(<span class="b">${fmt(b,2)}</span> × t + (<span class="c">${fmt(s.c,2)}</span>))`;$('time'+i).textContent=fmt(s.t)+' s';$('out'+i).textContent=p==='a'?fmt(s.a)+' cm':p==='b'?fmt(s.b)+' rad/s':fmt(s.c,2)+' rad';}
+s.draw=draw;$('param'+i).oninput=()=>{let v=+$('param'+i).value;s[p]=v;s.t=0;s.run=false;$('play'+i).textContent='Lancer';draw()};$('play'+i).onclick=()=>{s.run=!s.run;if(s.t>=8)s.t=0;$('play'+i).textContent=s.run?'Pause':'Lancer';draw()};$('reset'+i).onclick=()=>{s.t=0;s.run=false;$('play'+i).textContent='Lancer';draw()};draw();}
+let last=performance.now();function frame(now){let dt=Math.min(.05,(now-last)/1000);last=now;states.forEach((s,i)=>{if(s.run){s.t=Math.min(8,s.t+dt);if(s.t>=8){s.run=false;$('play'+i).textContent='Lancer'}s.draw()}});requestAnimationFrame(frame)}requestAnimationFrame(frame);
+data.forEach((d,i)=>{const reveal=$('reveal'+i),corr=$('corr'+i);reveal.onclick=()=>{corr.hidden=!corr.hidden;reveal.textContent=corr.hidden?'Voir les réponses et l’explication':'Masquer les réponses et l’explication'};d.qs.forEach((q,j)=>$('q'+i+'_'+j).oninput=()=>{reveal.hidden=true;corr.hidden=true;reveal.textContent='Voir les réponses et l’explication';d.qs.forEach((_,k)=>$('f'+i+'_'+k).textContent='')});$('check'+i).onclick=()=>{let complete=true;d.qs.forEach((q,j)=>{let v=$('q'+i+'_'+j).value.trim().replace(',','.').replace('−','-'),f=$('f'+i+'_'+j);if(!v){complete=false;f.textContent='Complétez cette réponse.';f.className='feedback bad';return}let ok=Array.isArray(q[1])?Number(v)===q[2]:Math.abs(Number(v)-q[1])<=.101;f.textContent=ok?'Correct':'Incorrect';f.className='feedback '+(ok?'ok':'bad')});reveal.hidden=!complete}});
+</script></body></html>

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="fr">
+    <!-- PARAMÈTRES ET MISE EN PAGE : ne pas modifier si vous souhaitez uniquement changer les textes. -->
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>UAA7 – Activité 3
+    </title>
+    <style>
+        *{box-sizing:border-box}
+        body{margin:0;background:#f4f6f8;color:#233649;font:16px/1.6 Arial,sans-serif}
+        main{max-width:1000px;margin:auto;padding:24px}
+        header{background:#19354a;color:white;padding:25px;border-radius:12px}
+        h1{font-size:27px;margin:5px 0}
+        h2{font-size:21px;margin:0 0 12px}
+        section{background:white;border:1px solid #dce3e9;border-radius:12px;padding:24px;margin:18px 0}
+        button,select,input{font:inherit}
+        button{background:#245779;color:white;border:0;border-radius:6px;padding:9px 16px;cursor:pointer;margin:4px}
+        button.secondary{background:#e8eff4;color:#233649}
+        button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #d39032;outline-offset:3px}
+        input[type=range]{width:100%}
+        svg{width:100%;height:auto;max-height:300px}
+        details{margin:12px 0;background:#edf3f7;padding:12px 16px;border-radius:6px}
+        summary{cursor:pointer;font-weight:bold}
+        small{color:#53677a}
+        label{display:block;margin:10px 0}
+        select{max-width:100%;padding:7px;border:1px solid #abbac8;border-radius:5px;background:white}
+        .ok{color:#146b43}
+        .bad{color:#a03928}
+        .feedback{font-weight:bold}
+        .flex{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+        .time{font-size:24px;font-variant-numeric:tabular-nums}
+        table{border-collapse:collapse;width:100%}
+        td,th{border:1px solid #d6e0e7;padding:9px;text-align:left}
+        th{background:#edf3f7}
+        input[type=number]{width:95px;padding:6px}
+        .note{border-left:3px solid #517e9d;padding-left:13px}
+        @media(max-width:600px){main{padding:10px}
+        section{padding:15px}
+        }
+        input[type=text]{width:115px;padding:8px;border:1px solid #abbac8;border-radius:5px}
+        .readouts{display:flex;gap:25px;flex-wrap:wrap;background:#f4f6f8;padding:12px;border-radius:6px}
+        .readouts b{font-size:21px}
+        button:disabled{opacity:.5;cursor:default}
+        .feedback:empty{display:none}
+        .question{margin:16px 0}
+    </style>
+    <style>
+        section{padding:18px 22px;margin:12px 0}
+        p{margin:8px 0}
+        .question{margin:10px 0}
+        .lab{display:grid;grid-template-columns:1fr 1fr;gap:15px;align-items:center}
+        .explain{border-left:3px solid #517e9d;padding-left:12px}
+        @media(max-width:700px){.lab{grid-template-columns:1fr}
+        }
+        .correction{margin:12px 0;background:#edf3f7;padding:12px 16px;border-radius:6px}
+        .feedback{display:block;font-size:14px}
+        [hidden]{display:none!important}
+    </style>
+    <style>
+        .lab{grid-template-columns:1fr;gap:8px}
+        .lab svg{display:block;width:100%;max-height:350px;max-width:530px;margin:0 auto}
+        .lab svg text{font-size:12px;font-weight:400}
+        .lab svg #scale line{stroke-width:1.6}
+        .lab svg #rod{stroke-width:3}
+        .lab svg #projection{stroke-width:1.8}
+    </style>
+</head>
+<body>
+    <main>
+        <!-- TITRE DE L’ACTIVITÉ -->
+        <header><small style="color:#c6d9e7">PHYSIQUE · 6e secondaire · UAA7</small>
+            <h1>Les oscillateurs harmoniques
+        </h1>Activité 3 – Étude de l'élongation en fonction du temps
+    </header>
+    <!-- PARTIE 1 : CONSIGNES ET SIMULATION -->
+    <section>
+        <h2>Graphique horaire de l’élongation
+    </h2>
+<!-- SIMULATION : code du pendule et commandes -->
+<div class="lab" id="simulation">
+    <svg viewBox="100 0 440 290" role="img" aria-label="Pendule et règle graduée"><rect x="270" y="15" width="100" height="8" fill="#718292"/><line x1="320" y1="23" x2="320" y2="238" stroke="#9caebb" stroke-dasharray="5 5"/><g id="scale"></g><line id="rod" x1="320" y1="23" stroke="#233649" stroke-width="2.5"/><circle id="bob" r="13" fill="#247ba0"/><circle cx="320" cy="23" r="4" fill="#233649"/><line id="projection" stroke="#247ba0" stroke-dasharray="4 4"/><line x1="100" y1="238" x2="475" y2="238" stroke="#233649"/><path d="M475 238 l-9 -5 v10 Z" fill="#233649"/><text x="487" y="244" font-size="13">cm</text>
+    </svg>
+    <svg hidden id="graph" viewBox="0 0 530 245" role="img" aria-label="Graphique de la position en fonction du temps"><g id="grid"></g><path id="curve" fill="none" stroke="#247ba0" stroke-width="2.5"/><circle id="dot" r="4.5" fill="#247ba0"/>
+    </svg>
+    <div>
+        <p>Lancez le mouvement et relevez l’élongation du pendule aux instants indiqués dans votre cours.
+    </p>
+    <button id="play">Lancer
+</button>
+<button id="reset" class="secondary">Recommencer
+</button>
+<label>Temps : <b id="clock">0,00 s</b><input type="range" id="scrub" min="0" max="4" step="0.01" value="0">
+</label>
+<div class="flex">
+    <label for="exactTime">Instant précis (s) : <input id="exactTime" type="number" min="0" max="4" step="0.01" value="0">
+    </label>
+    <button id="goTime" class="secondary">Aller à cet instant
+</button>
+</div>
+</div>
+</div>
+<!-- CONSIGNE DE TRACÉ SUR PAPIER -->
+<p>Tracez le graphique de l’élongation en fonction du temps dans votre cours, puis répondez aux questions ci-dessous.
+</p>
+<!-- QUESTIONS : modifier le texte des questions et des options, mais conserver les attributs id et value. -->
+<label><b>a)</b> À quelle famille de fonctions mathématiques cette courbe appartient-elle ?<br>
+    <select id="q1">
+        <option value="">Sélectionnez une réponse
+    </option>
+    <option value="aff">Fonctions affines
+</option>
+<option value="sin">Fonctions sinusoïdales
+</option>
+<option value="exp">Fonctions exponentielles
+</option>
+<option value="quad">Fonctions du second degré
+</option>
+</select><span id="q1Feedback" class="feedback"></span>
+</label>
+<div class="flex">
+    <label><b>b)</b> Amplitude (cm)<br><input id="q2" type="text" inputmode="decimal"><span id="q2Feedback" class="feedback"></span>
+    </label>
+    <label><b>c)</b> Période (s)<br><input id="q3" type="text" inputmode="decimal"><span id="q3Feedback" class="feedback"></span>
+    </label>
+</div>
+<button id="s1Check">Vérifier mes réponses
+</button>
+<button id="s1Reveal" class="secondary" hidden aria-controls="s1Correction" aria-expanded="false">Voir les réponses et l’explication
+</button>
+<!-- CORRECTIF : réponses attendues et explications scientifiques -->
+<div class="correction" id="s1Correction" hidden>
+    <p><b>Réponses attendues</b>
+</p>
+<p><b>a)</b> La courbe est une sinusoïde. Elle présente une alternance régulière de maxima et de minima et peut être décrite par une fonction sinus.
+</p>
+<p><b>b)</b> A = 6 cm = 0,06 m. L’amplitude se lit entre la valeur nulle de l’élongation et une valeur extrême, et non entre les deux extrêmes.
+</p>
+<p><b>c)</b> T = 2 s. La période se lit horizontalement, par exemple entre deux minima successifs (0 s et 2 s).
+</p>
+<p class="explain">Un oscillateur dont l'élongation varie de manière sinusoïdale au cours du temps est appelé <b>oscillateur harmonique</b>.
+</p>
+</div>
+</section>
+<!-- PARTIE 2 : CONSIGNE FINALE -->
+<section id="finish" hidden>
+    
+<p>Complétez la définition de l’oscillateur harmonique dans votre cours.
+</p>
+</section>
+</main>
+<!-- JAVASCRIPT : animation et autocorrection. Ne pas modifier pour une simple correction de texte. -->
+<script>
+const gx=t=>48+112*t,gy=y=>112-12*y;
+function axes(){let s='';for(
+let t=0;t<=4;t+=.5){let x=gx(t);s+=`<line x1="${x}" x2="${x}" y1="24" y2="200" stroke="#dce3e9"/><text x="${x}" y="220" text-anchor="middle" font-size="13">${String(t).replace('.',',')}</text>`}for(let y=-6;y<=6;y+=2){s+=`<line x1="48" x2="496" y1="${gy(y)}" y2="${gy(y)}" stroke="#dce3e9"/><text x="37" y="${gy(y)+4}" text-anchor="end" font-size="13">${y}</text>`}return s+'<path d="M48 24 V200 M48 112 H502" stroke="#233649" fill="none"/><text x="15" y="17" font-size="14">y (cm)</text><text x="500" y="239" font-size="14">t (s)</text>'}
+function trace(end,fn=t=>-6*Math.cos(Math.PI*t)){let n=Math.max(1,Math.ceil(end*100)),d='';for(let i=0;i<=n;i++){let t=end*i/n;d+=(i?' L':'M')+gx(t)+' '+gy(fn(t));}return d}
+document.getElementById('grid').innerHTML=axes();
+const $=id=>document.getElementById(id);
+let t=0,run=false,last=performance.now();
+function draw(){const y=-6*Math.cos(Math.PI*t),x=320+18*y,z=23+Math.sqrt(190**2-(x-320)**2);for(const [id,attrs] of [['rod',{x2:x,y2:z}],['bob',{cx:x,cy:z}],['projection',{x1:x,y1:z+13,x2:x,y2:238}]])for(const [k,v] of Object.entries(attrs))$(id).setAttribute(k,v);$('clock').textContent=t.toFixed(2).replace('.',',')+' s';$('scrub').value=t; $('curve').setAttribute('d',trace($('graph').hidden?t:4)); $('dot').setAttribute('cx',gx(t)); $('dot').setAttribute('cy',gy(y));} 
+$('scale').innerHTML=Array.from({length:12},(_,i)=>{let x=320+18*(i-5.5);return `<line x1="${x}" x2="${x}" y1="235" y2="241" stroke="#718292"/>`}).join('')+Array.from({length:13},(_,i)=>{let v=i-6,x=320+18*v;return `<line x1="${x}" y1="232" x2="${x}" y2="244" stroke="#233649"/><text x="${x}" y="263" text-anchor="middle" font-size="13" fill="#233649">${v>0?'+'+v:v}</text>`}).join('');
+function pause(){run=false;$('play').textContent='Lancer'}
+function seek(v){if(!Number.isFinite(v)||v<0||v>4){$('exactTime').reportValidity();return;}pause();t=Math.round(v*100)/100;$('exactTime').value=t;draw()}
+$('goTime').onclick=()=>{if($('exactTime').value!==''&&$('exactTime').checkValidity())seek(+$('exactTime').value);else $('exactTime').reportValidity()};
+$('exactTime').addEventListener('keydown',e=>{if(e.key==='Enter')$('goTime').click()});
+document.querySelectorAll('[data-time]').forEach(b=>b.onclick=()=>seek(+b.dataset.time));
+$('play').onclick=()=>{if(run){pause();return}if(t>=4)t=0;last=performance.now();run=true;$('play').textContent='Pause'};
+$('reset').onclick=()=>seek(0);
+$('scrub').oninput=()=>seek(+$('scrub').value);
+function frame(now){if(run){t=Math.min(4,t+Math.min(.1,(now-last)/1000));if(t>=4)pause();draw()}last=now;requestAnimationFrame(frame)}
+
+function setupCheck(name,items){const d=$(name+'Correction'), b=$(name+'Reveal');b.onclick=()=>{d.hidden=!d.hidden;b.setAttribute('aria-expanded',String(!d.hidden));b.textContent=d.hidden?'Voir les réponses et l’explication':'Masquer les réponses et l’explication'};const inputs=items.map(([id])=>$(id));function reset(){d.hidden=true;b.hidden=true;b.setAttribute('aria-expanded','false');b.textContent='Voir les réponses et l’explication';items.forEach(([id])=>$(id+'Feedback').textContent='')}inputs.forEach(el=>el.addEventListener('input',reset));$(name+'Check').onclick=()=>{if(inputs.some(el=>!el.value.trim())){items.forEach(([id])=>{if(!$(id).value.trim()){$(id+'Feedback').textContent='Complétez cette réponse.';$(id+'Feedback').className='feedback bad'}});return}items.forEach(([id,expected])=>{let v=$(id).value.trim().replace(',','.').replace('−','-');let ok=typeof expected==='number'?v!==''&&Number.isFinite(Number(v))&&Math.abs(Number(v)-expected)<.051:v===expected;$(id+'Feedback').textContent=ok?'Correct !':'Incorrect. Observez à nouveau et réessayez.';$(id+'Feedback').className='feedback '+(ok?'ok':'bad')});b.hidden=false;};}
+
+setupCheck('s1',[['q1','sin'],['q2',6],['q3',2]]);
+$('graph').insertAdjacentHTML('beforebegin','<p id="graphNote" hidden><b>Tracé de référence</b> — comparez avec votre graphique.</p>');
+$('s1Reveal').addEventListener('click',()=>{if(!$('s1Correction').hidden){$('graph').hidden=false;$('graphNote').hidden=false;$('curve').setAttribute('d',trace(4));$('dot').style.display='none';$('finish').hidden=false;}});
+draw();requestAnimationFrame(frame);
+</script>
+</body>
+</html>

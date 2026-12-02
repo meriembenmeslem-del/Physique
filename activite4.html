@@ -1,0 +1,57 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>UAA7 – Activité 4</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#233649;font:16px/1.6 Arial,sans-serif}main{max-width:1000px;margin:auto;padding:24px}header{background:#19354a;color:white;padding:25px;border-radius:12px}h1{font-size:27px;margin:5px 0}h2{font-size:21px;margin:0 0 12px}section{background:white;border:1px solid #dce3e9;border-radius:12px;padding:24px;margin:18px 0}button,select,input{font:inherit}button{background:#245779;color:white;border:0;border-radius:6px;padding:9px 16px;cursor:pointer;margin:4px}button.secondary{background:#e8eff4;color:#233649}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #d39032;outline-offset:3px}input[type=range]{width:100%}svg{width:100%;height:auto;max-height:300px}details{margin:12px 0;background:#edf3f7;padding:12px 16px;border-radius:6px}summary{cursor:pointer;font-weight:bold}small{color:#53677a}label{display:block;margin:10px 0}select{max-width:100%;padding:7px;border:1px solid #abbac8;border-radius:5px;background:white} .ok{color:#146b43}.bad{color:#a03928}.feedback{font-weight:bold} .flex{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.time{font-size:24px;font-variant-numeric:tabular-nums}table{border-collapse:collapse;width:100%}td,th{border:1px solid #d6e0e7;padding:9px;text-align:left}th{background:#edf3f7}input[type=number]{width:95px;padding:6px} .note{border-left:3px solid #517e9d;padding-left:13px} @media(max-width:600px){main{padding:10px}section{padding:15px}}
+input[type=text]{width:115px;padding:8px;border:1px solid #abbac8;border-radius:5px}.readouts{display:flex;gap:25px;flex-wrap:wrap;background:#f4f6f8;padding:12px;border-radius:6px}.readouts b{font-size:21px}button:disabled{opacity:.5;cursor:default} .feedback:empty{display:none} .question{margin:16px 0} </style><style>section{padding:18px 22px;margin:12px 0}p{margin:8px 0}.question{margin:10px 0}.lab{display:grid;grid-template-columns:1fr 1fr;gap:15px;align-items:center} .explain{border-left:3px solid #517e9d;padding-left:12px} @media(max-width:700px){.lab{grid-template-columns:1fr}}.correction{margin:12px 0;background:#edf3f7;padding:12px 16px;border-radius:6px} .feedback{display:block;font-size:14px} [hidden]{display:none!important}</style><style>.lab{grid-template-columns:1fr;gap:8px}.lab svg{display:block;width:100%;max-height:350px;max-width:530px;margin:0 auto}.lab svg text{font-size:15px;font-weight:600}.lab svg #scale line{stroke-width:1.6}.lab svg #rod{stroke-width:3}.lab svg #projection{stroke-width:1.8}</style>
+</head>
+<body><main><header><small style="color:#c6d9e7">PHYSIQUE · 6e secondaire · UAA7</small><h1>Les oscillateurs harmoniques</h1>Activité 4 – Analyse de signaux</header>
+<section>
+<h2>Observer et comparer</h2><p>Observez les six signaux ci-dessous. Pour chaque signal, indiquez s’il est périodique et s’il est harmonique. Déterminez sa période s’il est périodique.</p><div id="signals" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px"></div><button id="check">Vérifier mes réponses</button><button id="reveal" class="secondary" hidden>Voir les réponses et l’explication</button><div id="correction" class="correction" hidden></div>
+</section>
+
+<section>
+<h2>Compléter le cours</h2><p>Répondez aux questions dans votre cours.</p>
+</section>
+</main>
+<script>
+let seed=731;
+const noise=Array.from({length:301},()=>{seed=(1664525*seed+1013904223)>>>0;return 7*(seed/4294967296-.5)});
+const data=[
+['A',t=>4*Math.sin(Math.PI*t), 'h',2,'La courbe est sinusoïdale et se répète toutes les 2 s.'],
+['B',t=>4*Math.exp(-.4*t)*Math.cos(2*Math.PI*t),'n',null,'Les maxima diminuent : le signal amorti ne se reproduit pas identiquement.'],
+['C',t=>4*(1-2*Math.abs((t%2)-1)),'p',2,'Le motif triangulaire se répète toutes les 2 s, mais n’est pas sinusoïdal.'],
+['D',t=>3*Math.sin(2*Math.PI*t+.8),'h',1,'La courbe est une sinusoïde de période 1 s, même si elle ne part pas de zéro.'],
+['E',t=>{let u=t%1.5;return 4*Math.exp(-(((u-.35)/.09)**2))+1.2*Math.exp(-(((u-.8)/.18)**2))-.7},'p',1.5,'Le motif, inspiré d’un électrocardiogramme idéalisé, se répète toutes les 1,5 s sans être sinusoïdal.'],
+['F',t=>{const i=Math.floor(t*75), u=t*75-i;return (1-u)*noise[i]+u*noise[Math.min(i+1,300)]},'n',null,'Ce bruit présente des variations irrégulières : aucun motif identique ne se répète à intervalles réguliers.']];
+const $=id=>document.getElementById(id); const X=t=>42+108*t,Y=y=>94-13*y;
+function graph(fn){let g='';for(let t=0;t<=4;t+=.5){g+=`<line x1="${X(t)}" x2="${X(t)}" y1="20" y2="168" stroke="#dce3e9"/><text x="${X(t)}" y="186" text-anchor="middle" font-size="13">${String(t).replace('.',',')}</text>`}for(let y=-4;y<=4;y+=2)g+=`<line x1="42" x2="474" y1="${Y(y)}" y2="${Y(y)}" stroke="#dce3e9"/><text x="33" y="${Y(y)+4}" text-anchor="end" font-size="12">${y}</text>`;let d='';for(let i=0;i<=800;i++){let t=i/200;d+=(i?' L':'M')+X(t)+' '+Y(fn(t))}return `<svg viewBox="0 0 510 205" role="img" aria-label="Signal"><text x="12" y="13" font-size="13">y (cm)</text>${g}<path d="M42 20 V168 M42 94 H482" stroke="#233649" fill="none"/><text x="480" y="202" font-size="13">t (s)</text><path d="${d}" stroke="#247ba0" stroke-width="2.3" fill="none"/></svg>`}
+const options='<option value="">Sélectionnez</option><option value="yes">Oui</option><option value="no">Non</option>';
+for(const [id,fn] of data){
+  $('signals').insertAdjacentHTML('beforeend',`<div style="border:1px solid #dce3e9;border-radius:8px;padding:12px">
+    <b>Signal ${id}</b>${graph(fn)}
+    <label>Ce signal est-il périodique ?<br><select id="q${id}">${options}</select></label>
+    <span class="feedback" id="fq${id}" aria-live="polite"></span>
+    <label>Ce signal est-il harmonique ?<br><select id="h${id}">${options}</select></label>
+    <span class="feedback" id="fh${id}" aria-live="polite"></span>
+    <label>Période (s), si applicable<br><input type="text" inputmode="decimal" id="t${id}" disabled></label>
+    <span class="feedback" id="ft${id}" aria-live="polite"></span></div>`);
+  $('q'+id).onchange=()=>{$('t'+id).disabled=$('q'+id).value!=='yes';if($('t'+id).disabled)$('t'+id).value='';reset()};
+  $('h'+id).onchange=reset;$('t'+id).oninput=reset;
+}
+function reset(){
+  $('reveal').hidden=true;$('correction').hidden=true;$('reveal').textContent='Voir les réponses et l’explication';
+  for(const [id] of data)for(const k of ['fq','fh','ft'])$(k+id).textContent='';
+}
+function feedback(id,answered,ok){const f=$(id);f.textContent=!answered?'Complétez votre réponse.':ok?'Correct !':'Incorrect.';f.className='feedback '+(answered&&ok?'ok':'bad');}
+$('check').onclick=()=>{
+ let complete=true;
+ for(const [id,fn,key,T] of data){
+  const q=$('q'+id).value,h=$('h'+id).value,v=$('t'+id).value.trim();
+  feedback('fq'+id,!!q,q===(key==='n'?'no':'yes'));
+  feedback('fh'+id,!!h,h===(key==='h'?'yes':'no'));
+  if(q==='yes')feedback('ft'+id,!!v,T!==null&&Math.abs(Number(v.replace(',','.'))-T)<.051);
+  if(!q||!h||(q==='yes'&&!v))complete=false;
+ }
+ $('reveal').hidden=!complete;
+};
+$('reveal').onclick=()=>{$('correction').hidden=!$('correction').hidden;$('reveal').textContent=$('correction').hidden?'Voir les réponses et l’explication':'Masquer les réponses et l’explication'};
+$('correction').innerHTML='<b>Réponses attendues</b>'+data.map(([id,fn,k,T,e])=>`<p><b>${id})</b> ${k==='n'?'Non périodique':'Périodique'} ; ${k==='h'?'harmonique':'non harmonique'}${T===null?'':' — T = '+String(T).replace('.',',')+' s'}. ${e}</p>`).join('')+'<p class="explain">Un signal harmonique est sinusoïdal. Tout mouvement harmonique est périodique, mais un mouvement périodique peut avoir une autre forme qu’une sinusoïde.</p>';
+</script></body></html>
